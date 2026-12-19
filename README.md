@@ -17,3 +17,7 @@ Usá datos ficticios en las pruebas. Mantené las credenciales fuera de los ejem
 ## Participar
 
 [Cómo contribuir](CONTRIBUTING.md) · [Reportar una vulnerabilidad en privado](SECURITY.md)
+
+## Licencia
+
+[MIT](LICENSE) · Copyright (c) 2026 Lucas Marquez
