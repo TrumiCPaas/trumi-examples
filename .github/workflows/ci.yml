@@ -1,0 +1,59 @@
+name: OTP examples
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Examples / Node ${{ matrix.node }} / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - name: Check out the SDK
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: TrumiCPaas/trumi-node
+          ref: cc25aaf600a0f18a3261257ac64442ccbb8a1a84
+          path: .sources/sdk
+          persist-credentials: false
+      - name: Check out the CLI
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: TrumiCPaas/trumi-cli
+          ref: f66ecce4e7362190fbb624ff390fe9759e35c342
+          path: .sources/cli
+          persist-credentials: false
+      - name: Install the SDK build tools
+        working-directory: .sources/sdk
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Compile the SDK
+        working-directory: .sources/sdk
+        run: npm run build
+      - name: Pack the SDK
+        working-directory: .sources/sdk
+        run: npm pack --offline --ignore-scripts --pack-destination ../..
+      - name: Pack the CLI
+        working-directory: .sources/cli
+        run: npm pack --offline --ignore-scripts --pack-destination ../..
+      - name: Install both local archives without registry access
+        run: npm install --offline --ignore-scripts --no-save --no-audit --no-fund ./trumi-sdk-0.1.0-rc.4.tgz ./trumi-cli-0.1.0-rc.4.tgz
+      - name: Run the server and CLI examples and failure cases
+        run: npm run check

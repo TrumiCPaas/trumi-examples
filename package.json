@@ -1,0 +1,16 @@
+{
+  "name": "trumi-examples",
+  "version": "0.1.0-rc.4",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Run the Trumi SDK and CLI against an in-memory OTP simulator",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "server": "node examples/server.mjs",
+    "cli": "node examples/terminal.mjs",
+    "check": "node --test test/examples.test.mjs"
+  }
+}

@@ -1,0 +1,4 @@
+# Only for a separately authorized integration. The local examples ignore these.
+TRUMI_API_URL=
+TRUMI_API_KEY=
+TRUMI_API_SECRET=
