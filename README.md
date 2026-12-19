@@ -1,23 +1,23 @@
-# Ejemplos de Trumi
+# Trumi examples
 
-Ejemplos de verificación con códigos de un solo uso (OTP) para aplicaciones de servidor y scripts.
+Learn how to integrate one-time passwords (OTP) into a server application or a script.
 
-**En preparación.** Todavía no hay ejemplos ejecutables publicados. Cada ejemplo indicará qué versiones necesita y cómo comprobar el resultado con datos ficticios.
+**In development.** Runnable examples are still in preparation. Each guide will list compatible versions and explain how to check the result with synthetic data.
 
-## Elegí un recorrido
+## Choose a starting point
 
-| Si querés… | Herramienta |
+| Goal | Tool |
 | --- | --- |
-| Integrar el envío y la verificación de un código en tu servidor | [SDK para Node.js y TypeScript](https://github.com/TrumiCPaas/trumi-node) |
-| Probar el flujo paso a paso desde una terminal | [Trumi CLI](https://github.com/TrumiCPaas/trumi-cli) |
-| Revisar los campos y las respuestas de cada solicitud | [Contrato OpenAPI](https://github.com/TrumiCPaas/trumi-openapi) |
+| Send and verify a code from your server | [Node.js and TypeScript SDK](https://github.com/TrumiCPaas/trumi-node) |
+| Step through a verification from the terminal | [Trumi CLI](https://github.com/TrumiCPaas/trumi-cli) |
+| Inspect request fields and response examples | [OpenAPI specification](https://github.com/TrumiCPaas/trumi-openapi) |
 
-Usá datos ficticios en las pruebas. Mantené las credenciales fuera de los ejemplos y de los archivos que subas a Git.
+Use synthetic data for testing. Keep credentials out of examples and version control.
 
-## Participar
+## Contributing
 
-[Cómo contribuir](CONTRIBUTING.md) · [Reportar una vulnerabilidad en privado](SECURITY.md)
+[Contribution guidelines](CONTRIBUTING.md) · [Report a vulnerability privately](SECURITY.md)
 
-## Licencia
+## License
 
 [MIT](LICENSE) · Copyright (c) 2026 Lucas Marquez
