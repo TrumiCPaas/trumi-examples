@@ -1,0 +1,18 @@
+{
+  "node": [
+    22,
+    24
+  ],
+  "sdk": {
+    "name": "@trumi/sdk",
+    "version": "0.1.0-rc.4",
+    "repository": "TrumiCPaas/trumi-node",
+    "commit": "cc25aaf600a0f18a3261257ac64442ccbb8a1a84"
+  },
+  "cli": {
+    "name": "@trumi/cli",
+    "version": "0.1.0-rc.4",
+    "repository": "TrumiCPaas/trumi-cli",
+    "commit": "f66ecce4e7362190fbb624ff390fe9759e35c342"
+  }
+}
